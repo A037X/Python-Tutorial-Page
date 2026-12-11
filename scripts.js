@@ -280,7 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
             runButtons.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     const resultBox = e.target.nextElementSibling;
-                    resultBox.classList.toggle('show');
+                    // Properly toggle '.visible' class for CSS transition
+                    if (resultBox) {
+                        resultBox.classList.toggle('visible');
+                    }
                 });
             });
         }

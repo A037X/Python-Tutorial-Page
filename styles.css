@@ -20,6 +20,10 @@
     padding: 0;
 }
 
+html, body {
+    height: 100%;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
@@ -27,7 +31,6 @@ body {
     line-height: 1.8;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
     font-size: 20px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -37,12 +40,11 @@ header {
     background-color: rgba(17, 20, 26, 0.95);
     padding: 1rem 2rem;
     border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 0;
     z-index: 1000;
     backdrop-filter: blur(12px);
     box-shadow: var(--shadow-sm);
     line-height: 1;
+    flex-shrink: 0;
 }
 
 header h1 {
@@ -53,47 +55,52 @@ header h1 {
 }
 
 main {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 7rem;
-    padding: 4rem 5rem 7rem 5rem;
-    max-width: 1600px;
-    margin: 0 auto;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
     width: 100%;
+    max-width: none;
+    margin: 0;
 }
 
 #sidebar ul {
     list-style: none;
-    position: sticky;
-    top: 9rem;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0.7rem;
+    padding: 0;
+    margin-bottom: 2rem;
+    overflow-x: auto;
 }
 
 #sidebar li {
-    margin-bottom: 0.7rem;
+    margin: 0;
+    flex: 0 0 auto;
 }
 
 #sidebar .nav-link {
     background: none;
-    border: 1px solid transparent;
+    border: 1px solid var(--border-color);
     color: var(--text-muted);
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
-    width: 100%;
-    text-align: left;
-    padding: 0.9rem 1.4rem;
-    border-radius: 12px;
+    text-align: center;
+    padding: 0.7rem 1.4rem;
+    border-radius: 20px;
     transition: all 0.3s ease-in-out;
-    display: block;
+    display: inline-block;
     text-decoration: none;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 #sidebar .nav-link:hover {
     background-color: rgba(52, 211, 153, 0.1);
     color: var(--accent-hover);
-    box-shadow: 0 0 15px rgba(52, 211, 153, 0.2);
-    transform: translateX(3px);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.1);
+    transform: none;
 }
 
 #sidebar .nav-link.active {
@@ -101,15 +108,17 @@ main {
     color: var(--accent);
     font-weight: 600;
     border-color: rgba(52, 211, 153, 0.4);
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.15);
 }
 
 #content-area {
-    padding-bottom: 6rem;
+    flex: 1 1 auto;
+    width: 100%;
 }
 
 .content-block {
     display: none;
+    width: 100%;
 }
 
 .content-block.active {
@@ -118,24 +127,24 @@ main {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
 h2 {
-    font-size: 3.5rem;
-    margin-bottom: 2.5rem;
+    font-size: 3rem;
+    margin-bottom: 2rem;
     color: #fff;
     letter-spacing: -0.05em;
     border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1.2rem;
+    padding-bottom: 1rem;
     font-weight: 800;
     line-height: 1.1;
 }
 
 h3 {
-    font-size: 2rem;
-    margin: 3.5rem 0 1.2rem 0;
+    font-size: 1.8rem;
+    margin: 3rem 0 1rem 0;
     color: var(--accent);
     letter-spacing: -0.03em;
     font-weight: 700;
@@ -143,29 +152,29 @@ h3 {
 }
 
 p {
-    margin-bottom: 2rem;
-    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
     color: var(--text-color);
-    line-height: 1.9;
+    line-height: 1.8;
 }
 
 hr {
     border: 0;
     height: 1px;
-    background-image: linear-gradient(to right, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.35), rgba(52, 211, 153, 0));
-    margin: 4rem 0;
+    background-image: linear-gradient(to right, rgba(52, 211, 153, 0), rgba(52, 211, 153, 0.2), rgba(52, 211, 153, 0));
+    margin: 3rem 0;
 }
 
 .content-block ul,
 .content-block ol {
-    margin-bottom: 2.5rem;
-    padding-left: 2.2rem;
+    margin-bottom: 2rem;
+    padding-left: 2rem;
 }
 
 .content-block li {
-    margin-bottom: 1.3rem;
-    font-size: 1.2rem;
-    line-height: 1.9;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
     color: var(--text-color);
 }
 
@@ -185,23 +194,24 @@ hr {
 .example-container {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 18px;
-    margin: 3.5rem 0;
+    border-radius: 12px;
+    margin: 3rem 0;
     overflow: hidden;
     box-shadow: var(--shadow-md);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
 }
 
 .example-container:hover {
-    border-color: rgba(52, 211, 153, 0.45);
-    box-shadow: var(--shadow-lg), 0 0 20px rgba(52, 211, 153, 0.1);
+    border-color: rgba(52, 211, 153, 0.3);
+    box-shadow: var(--shadow-lg), 0 0 15px rgba(52, 211, 153, 0.05);
 }
 
 .code-header {
     background-color: rgba(0,0,0,0.2);
-    padding: 1rem 2rem;
+    padding: 0.8rem 1.5rem;
     font-family: var(--font-family);
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
     border-bottom: 1px solid var(--border-color);
     display: flex;
@@ -214,14 +224,14 @@ hr {
     background-color: var(--accent);
     color: #0b0e12;
     border: none;
-    padding: 0.6rem 1.8rem;
-    border-radius: 26px;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     transition: all 0.2s ease-in-out;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     box-shadow: var(--shadow-sm);
 }
 
@@ -236,11 +246,11 @@ hr {
 
 pre {
     background-color: var(--code-bg);
-    padding: 2rem;
+    padding: 1.5rem;
     overflow-x: auto;
     font-family: var(--font-mono);
-    font-size: 1rem;
-    line-height: 1.9;
+    font-size: 0.9rem;
+    line-height: 1.8;
     color: #e2e8f0;
     margin: 0;
 }
@@ -253,50 +263,50 @@ pre .token.operator { color: #94a3b8; }
 
 .result-box {
     background-color: #080a0d;
-    padding: 0;
+    padding: 0 1.5rem;
     border-top: 1px solid var(--border-color);
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s ease-in-out, padding 0.4s ease-in-out, opacity 0.4s ease-in-out, visibility 0.4s linear;
+    transition: grid-template-rows 0.4s ease-in-out, padding 0.4s ease-in-out, opacity 0.4s ease-in-out;
     opacity: 0;
     border-left: 5px solid var(--accent);
-    visibility: hidden;
+    overflow: hidden;
 }
 
-.result-box.active {
+.result-box.visible {
     grid-template-rows: 1fr;
-    padding: 2rem;
+    padding: 1.5rem;
     opacity: 1;
-    visibility: visible;
 }
 
 .result-label {
     display: block;
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
+    min-height: 0;
 }
 
 .result-output {
     font-family: var(--font-mono);
     color: var(--accent);
     white-space: pre-wrap;
-    font-size: 1rem;
-    overflow: hidden;
-    line-height: 1.9;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    min-height: 0;
 }
 
 footer {
     text-align: center;
-    padding: 4rem;
+    padding: 3rem;
     background-color: var(--card-bg);
     border-top: 1px solid var(--border-color);
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--text-muted);
-    margin-top: 6rem;
+    flex-shrink: 0;
 }
 
 @media (max-width: 1024px) {
@@ -304,46 +314,11 @@ footer {
         font-size: 18px;
     }
 
-    main {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        padding: 3rem 1.5rem;
-    }
-    
-    #sidebar ul {
-        display: flex;
-        overflow-x: auto;
-        padding: 0.5rem;
-        position: relative;
-        top: 0;
-        border-bottom: 1px solid var(--border-color);
-        margin-bottom: 2.5rem;
-        scrollbar-width: none;
-    }
-
-    #sidebar ul::-webkit-scrollbar {
-        display: none;
-    }
-    
-    #sidebar li {
-        margin-bottom: 0;
-        margin-right: 0.8rem;
-        flex-shrink: 0;
-    }
-
-    #sidebar .nav-link {
-        font-size: 1rem;
-        padding: 0.7rem 1.2rem;
-        white-space: nowrap;
-        border-radius: 20px;
-        border: 1px solid var(--border-color);
-    }
-
     h2 {
-        font-size: 2.8rem;
+        font-size: 2.5rem;
     }
     
     pre {
-        padding: 1.7rem;
+        padding: 1.2rem;
     }
 }
