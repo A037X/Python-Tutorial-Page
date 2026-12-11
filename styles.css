@@ -68,9 +68,10 @@ main {
     list-style: none;
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.7rem;
-    padding: 0;
+    padding: 5px;
+    margin-top: 2rem;
     margin-bottom: 2rem;
     overflow-x: auto;
 }
