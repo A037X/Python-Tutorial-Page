@@ -9,7 +9,7 @@
     --border-color: #273142;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
     --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.15), 0 2px 4px -1px rgba(0,0,0,0.1);
-    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.2), 0 10px 10px -5px rgba(0,0,0,0.1);
+    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.2), 10px 10px -5px rgba(0,0,0,0.1);
     --font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
     --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
@@ -308,6 +308,63 @@ footer {
     font-size: 1rem;
     color: var(--text-muted);
     flex-shrink: 0;
+}
+
+/* Base visual-table styles */
+table.visual-table {
+    width: 100%;
+    margin: 2.5rem 0;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Enhanced border styling */
+table.visual-table,
+.visual-table th,
+.visual-table td {
+    border: 1px solid var(--border-color) !important;
+}
+
+table.visual-table caption {
+    padding: 1.2rem 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    background-color: rgba(0,0,0,0.25);
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    letter-spacing: -0.02em;
+}
+
+/* Enhanced padding and alignment styling */
+.visual-table th,
+.visual-table td {
+    padding: 1.25rem 1.75rem !important;
+    text-align: left;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+table.visual-table th {
+    background-color: rgba(0,0,0,0.3);
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+table.visual-table tr:nth-child(even) {
+    background-color: rgba(255,255,255,0.02);
+}
+
+table.visual-table tr:hover td {
+    background-color: rgba(52, 211, 153, 0.03);
 }
 
 @media (max-width: 1024px) {
